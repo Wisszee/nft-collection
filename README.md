@@ -62,4 +62,4 @@ hardhat.config.js                     # Konfigurasi Hardhat
 
 - [x] Contract & unit test (5 test lolos)
 - [x] Deploy ke Sepolia testnet (NFT #1 ter-mint)
-- [ ] Verifikasi di Etherscan
+- [x] Verifikasi di Etherscan (kode publik + Read/Write Contract aktif)
