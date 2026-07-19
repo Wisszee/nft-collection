@@ -8,15 +8,16 @@ dan Hardhat. Dibuat untuk belajar standar token non-fungible (ERC-721) di Ethere
 - **Nama:** Auzai Collection
 - **Simbol:** AUZN
 - **Standar:** ERC-721 (setiap NFT unik, punya `tokenId` sendiri: 1, 2, 3, ...)
-- **Metadata:** disimpan penuh on-chain (gambar SVG di-encode sebagai data URI)
+- **Metadata:** mendukung dua gaya — on-chain (data URI) maupun IPFS (link ke file eksternal)
 - **Akses mint:** hanya owner (`Ownable`)
 
 ## Deployment
 
-Koleksi ini sudah ter-deploy dan aktif di **Sepolia testnet** (NFT #1 sudah di-mint):
+Koleksi ini sudah ter-deploy dan aktif di **Sepolia testnet**:
 
 - **Alamat contract:** [`0x206382e2c351f83Ca0Da69e708cb5edF1eD6f77d`](https://sepolia.etherscan.io/address/0x206382e2c351f83Ca0Da69e708cb5edF1eD6f77d)
-- **NFT #1 di OpenSea:** [testnets.opensea.io](https://testnets.opensea.io/assets/sepolia/0x206382e2c351f83Ca0Da69e708cb5edF1eD6f77d/1)
+- **NFT #1** (SVG on-chain): [Lihat di Etherscan](https://sepolia.etherscan.io/nft/0x206382e2c351f83Ca0Da69e708cb5edF1eD6f77d/1)
+- **NFT #2** (gambar PNG via IPFS/Pinata): [Lihat di Etherscan](https://sepolia.etherscan.io/nft/0x206382e2c351f83Ca0Da69e708cb5edF1eD6f77d/2)
 - **Jaringan:** Sepolia (chain ID `11155111`)
 
 ## Fungsi Utama
@@ -47,6 +48,9 @@ npx hardhat test
 # Deploy ke Sepolia (butuh SEPOLIA_RPC_URL & SEPOLIA_PRIVATE_KEY di keystore)
 # Modul ini juga langsung mint NFT #1 ke wallet deployer.
 npx hardhat ignition deploy --network sepolia ignition/modules/AuzaiCollection.js
+
+# Mint NFT tambahan (contoh: NFT #2 dengan gambar dari IPFS)
+npx hardhat run scripts/mint-nft2.js --network sepolia
 ```
 
 ## Struktur Project
@@ -55,6 +59,7 @@ npx hardhat ignition deploy --network sepolia ignition/modules/AuzaiCollection.j
 contracts/AuzaiCollection.sol         # Smart contract NFT
 test/AuzaiCollection.test.js          # Unit test
 ignition/modules/AuzaiCollection.js   # Modul deployment + mint NFT #1
+scripts/mint-nft2.js                  # Script mint NFT #2 (gambar PNG via IPFS)
 hardhat.config.js                     # Konfigurasi Hardhat
 ```
 
